@@ -1,0 +1,27 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: acm-policies
+---
+apiVersion: apps.open-cluster-management.io/v1
+kind: Channel
+metadata:
+  name: acm-gitops-channel
+  namespace: acm-policies
+spec:
+  type: Git
+  pathname: https://github.com/<your-org>/acm-gitops.git
+---
+apiVersion: apps.open-cluster-management.io/v1
+kind: Subscription
+metadata:
+  name: cluster-config-subscription
+  namespace: acm-policies
+  annotations:
+    apps.open-cluster-management.io/git-branch: main
+    apps.open-cluster-management.io/git-path: policies/
+spec:
+  channel: acm-policies/acm-gitops-channel
+  placement:
+    local: true

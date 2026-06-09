@@ -1,2 +1,5 @@
 # acm-gitops
-ACM with Gitops demo
+
+GitOps repository for Red Hat Advanced Cluster Management (ACM) cluster-level configuration.
+
+## Structure
